@@ -227,6 +227,12 @@ html:lang(en) .play-badge img[lang="ru"] { display: none; }
 .fact + .fact { margin-top: 4px; }
 .fact:empty { display: none; }
 
+/* уже 360 px имя шире экрана (Syne, 5,9 кегля) — ступенью меньше, METLA : CLEANER = 2 : 1 */
+@media (max-width: 359px) {
+  .wordmark__metla { font-size: 48px; line-height: 48px; }
+  .wordmark__cleaner { font-size: 24px; line-height: 28px; }
+}
+
 /* Сцена: сфера, ничем не закрытая (снимки экрана — в следующем разделе, решение владельца 02.11.2026 в 14:17:02) */
 .hero__stage {
   order: -1;
@@ -429,6 +435,24 @@ html:lang(en) .play-badge img[lang="ru"] { display: none; }
   text-align: center;
   text-wrap: balance;
 }
+
+/* METLA и Pro в заголовках разделов и в вопросах — как в приложении (слово владельца 16.12.2026; DESIGN_SYSTEM, разделы 2 и 3.1): METLA — Syne
+   ExtraBold, аква → фиолет по ширине самого слова, на любом языке; Pro — шафран. В сплошном тексте оба слова — обычным шрифтом.
+   Прописные — вровень с соседними словами: у Syne они 0,64 кегля, у Space Grotesk 0,70, у Onest 0,708 — отсюда кегль; высота строки 0 —
+   чтобы слово не раздвигало строку */
+.word-metla {
+  font-family: "Syne", sans-serif;
+  font-weight: 800;
+  font-size: 1.0938em;
+  line-height: 0;
+  letter-spacing: 0;
+  background-image: linear-gradient(90deg, var(--aqua), var(--violet));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+html:lang(ru) .word-metla { font-size: 1.1062em; }
+.word-pro { color: var(--saffron); }
 
 .screens__layout { position: relative; }
 
@@ -678,7 +702,11 @@ html:not(.js) .shots__dots { display: none; }
   border-radius: 50%;
   background: var(--aqua);
 }
-.plans__pro .benefit__title { color: var(--saffron); }
+/* карточка Pro — шафраном вся: рамка и тихая заливка тоже (цвет карточки — по её смыслу, DESIGN_SYSTEM 3.2 и 6.2; 16.12.2026) */
+.plans__pro {
+  border-color: rgba(255, 209, 102, 0.25);
+  background: linear-gradient(180deg, rgba(255, 209, 102, 0.08), rgba(153, 102, 204, 0.04));
+}
 .plans__pro .plans__items li::before { background: var(--saffron); }
 
 /* Как это работает (план, 2.4): три шага с номером и своим значком — линии ровной толщины (B6) */

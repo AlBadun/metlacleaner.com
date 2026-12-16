@@ -218,6 +218,21 @@
 
   var root = document.documentElement;
 
+  // METLA и Pro в заголовках и вопросах (узлы data-brand) — как в приложении: METLA — знаком, Pro — шафраном; в сплошном тексте — обычным
+  // шрифтом. Русскую страницу так же собирает tools/make_ru.py, сторож — tools/check/brand.py
+  function setWords(node, text) {
+    if (!node.hasAttribute('data-brand')) { node.textContent = text; return; }
+    node.textContent = '';
+    var parts = text.split(/\b(METLA|Pro)\b/);
+    for (var p = 0; p < parts.length; p++) {
+      if (p % 2 === 0) { node.appendChild(document.createTextNode(parts[p])); continue; }
+      var word = document.createElement('span');
+      word.className = parts[p] === 'Pro' ? 'word-pro' : 'word-metla';
+      word.textContent = parts[p];
+      node.appendChild(word);
+    }
+  }
+
   function applyLang(lang) {
     var t = TEXT[lang];
     root.lang = lang;
@@ -226,7 +241,7 @@
     // каноническая ссылка — адрес своего языка (её отдаёт «Поделиться» в Chrome на Android)
     document.querySelector('link[rel="canonical"]').href = document.querySelector('link[hreflang="' + lang + '"]').href;
     var nodes = document.querySelectorAll('[data-t]');
-    for (var i = 0; i < nodes.length; i++) nodes[i].textContent = t[nodes[i].getAttribute('data-t')];
+    for (var i = 0; i < nodes.length; i++) setWords(nodes[i], t[nodes[i].getAttribute('data-t')]);
     var labelled = document.querySelectorAll('[data-t-label]');
     for (var k = 0; k < labelled.length; k++) labelled[k].setAttribute('aria-label', t[labelled[k].getAttribute('data-t-label')]);
     var groups = document.querySelectorAll('.lang');

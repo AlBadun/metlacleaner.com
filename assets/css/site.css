@@ -1059,33 +1059,37 @@ html:not(.js) .shots__dots { display: none; }
   text-wrap: pretty;
 }
 
-/* знаки соцсетей — один цвет, плашка как GlassIcon (B6): 48 px, скругление 12, рамка 0,5 и заливка 0,15 цвета значка */
+/* соцсети — надписи в плашках одного размера, без значков (слово владельца 16.12.2026 в 14:06:04): заливка и надпись — как у кнопок
+   METLA («Anti-Spy» на «Активности», «Сканировать» на «Памяти»): AquaCore → ElectricViolet слева направо, Bold VoidSpace, скругление 12;
+   рамка AquaCore. На русской странице пятой плашки нет (Threads): слово пустое — место убирается */
 .footer__social {
   list-style: none;
   margin: 4px 0 0;
   padding: 0;
-  display: flex;
-  gap: 12px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
 }
+.footer__social li:has(> a:empty) { display: none; }
 
-.footer__icon {
-  width: 48px;
-  height: 48px;
+.footer__plate {
+  height: 40px;
   border-radius: 12px;
   display: grid;
   place-items: center;
-  color: var(--aqua);
-  border: 1px solid rgba(0, 240, 200, 0.5);
-  background-color: rgba(0, 240, 200, 0.15);
-  transition: background-color 150ms var(--ease), transform 120ms var(--ease);
+  border: 1px solid var(--aqua);
+  background: linear-gradient(90deg, var(--aqua), var(--violet)) border-box;
+  color: var(--void);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: box-shadow 300ms var(--ease), transform 120ms var(--ease);
 }
-.footer__icon:hover { background-color: rgba(0, 240, 200, 0.22); }
-.footer__icon:active { transform: scale(0.98); transition-duration: 40ms; }
-.footer__icon svg {
-  width: 24px;
-  height: 24px;
-  fill: currentColor;
-}
+.footer__plate:empty { display: none; }
+.footer__plate:hover { box-shadow: 0 0 20px rgba(0, 240, 200, 0.24); }
+.footer__plate:active { transform: scale(0.98); transition-duration: 40ms; }
+.footer__plate:focus-visible { border-radius: 12px; }
 
 .footer__base {
   margin-top: 40px;
@@ -1205,6 +1209,8 @@ html:not(.js) .shots__dots { display: none; }
   .footer__inner { padding: 0 32px; }
   /* три столбца: ширина — по содержимому, ссылка не переносится */
   .footer__cols { grid-template-columns: repeat(3, auto); justify-content: space-between; }
+  /* плашка — 120 px; по-русски на 768–840 трём столбцам тесно — плашка уже, но не меньше 100 (замер 16.12.2026: было 769 из 768) */
+  .footer__social { grid-template-columns: repeat(2, minmax(100px, 120px)); }
   .footer__links li { white-space: nowrap; }
 }
 
@@ -1322,7 +1328,7 @@ html:not(.js) .shots__dots { display: none; }
   .faq__q,
   .faq__arrow,
   .footer__links a,
-  .footer__icon { transition: none; }
+  .footer__plate { transition: none; }
   .js [data-reveal]:not(.is-in) { opacity: 1; transform: none; }
   .js .motto__word:not(.is-lit) { opacity: 1; }
 }

@@ -8,6 +8,10 @@
 @font-face { font-family: "Syncopate"; src: url("../fonts/syncopate-400.woff") format("woff"); font-weight: 400; font-display: block; }
 /* технические подписи — Space Mono 400 (навык B1); файл урезан до цифр и знаков */
 @font-face { font-family: "Space Mono"; src: url("../fonts/space-mono-400.woff") format("woff"); font-weight: 400; font-display: swap; }
+/* вьетнамские буквы Space Grotesk (абзац «Minh bạch» в подвале) — отдельные файлы из шрифта приложения: браузер берёт их,
+   только если такие буквы есть на странице (unicode-range); стоят ниже основных правил — для своих букв их и берут */
+@font-face { font-family: "Space Grotesk"; src: url("../fonts/space-grotesk-400-vi.woff") format("woff"); font-weight: 400; font-display: swap; unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: "Space Grotesk"; src: url("../fonts/space-grotesk-700-vi.woff") format("woff"); font-weight: 700; font-display: swap; unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+1EA0-1EF9, U+20AB; }
 
 :root {
   --void: #0B0D17;
@@ -615,7 +619,11 @@ html:not(.js) .shots__dots { display: none; }
   gap: 16px;
 }
 
-.benefit {
+/* те же карточки — тексты подвала: столбцы и абзац «Minh bạch» (слово владельца 18.12.2026 в 21:42:29 «помести тексты в рамки
+   в подвале а то все они висят в воздухе, оформи это в нашем стиле») */
+.benefit,
+.footer__col,
+.footer__transp {
   position: relative;
   padding: 24px;
   border-radius: 24px;
@@ -625,7 +633,9 @@ html:not(.js) .shots__dots { display: none; }
 
 /* Хай-тек 1б: уголки-скобки у карточек — метки чертежа в 6 px от рамки; скругление карточки остаётся (B3); у Pro — шафран
    (B4); неподвижно, только CSS */
-.benefit::before {
+.benefit::before,
+.footer__col::before,
+.footer__transp::before {
   --mark: rgba(0, 240, 200, 0.45);
   content: "";
   position: absolute;
@@ -1042,7 +1052,7 @@ html:not(.js) .shots__dots { display: none; }
 
 .footer__cols {
   display: grid;
-  gap: 32px;
+  gap: 16px;
 }
 
 .footer__head {
@@ -1118,6 +1128,20 @@ html:not(.js) .shots__dots { display: none; }
 .footer__plate:hover { box-shadow: 0 0 20px rgba(0, 240, 200, 0.24); }
 .footer__plate:active { transform: scale(0.98); transition-duration: 40ms; }
 .footer__plate:focus-visible { border-radius: 12px; }
+
+/* Прозрачность о подарках авторам (решение владельца 18.12.2026 в 13:34:50; Юрист 16 — закон Вьетнама 19/2023, ст. 10,
+   п. 1 «h»): над © — мелко, как строка о данных посетителей; тексты Юриста — дословно, по-вьетнамски и по-английски.
+   Только на английской странице: на русской и после RU блок скрыт */
+.footer__transp { margin-top: 16px; }
+.footer__transp p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--steel);
+  text-wrap: pretty;
+}
+.footer__transp p + p { margin-top: 8px; }
+html:lang(ru) .footer__transp { display: none; }
 
 .footer__base {
   margin-top: 40px;
@@ -1235,10 +1259,11 @@ html:not(.js) .shots__dots { display: none; }
 
   .footer { padding: 48px 0 40px; }
   .footer__inner { padding: 0 32px; }
-  /* три столбца: ширина — по содержимому, ссылка не переносится */
-  .footer__cols { grid-template-columns: repeat(3, auto); justify-content: space-between; }
-  /* плашка — 120 px; по-русски на 768–840 трём столбцам тесно — плашка уже, но не меньше 100 (замер 16.12.2026: было 769 из 768) */
-  .footer__social { grid-template-columns: repeat(2, minmax(100px, 120px)); }
+  /* карточки подвала на 768–1023 — две в ряд, соцсети — ниже во всю ширину, плашки — в одну строку; ссылка не переносится */
+  .footer__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .footer__col:last-child { grid-column: 1 / -1; }
+  /* плашка — 100–120 px: по-русски на 768–840 ровно по 120 страница ехала вбок (замер 16.12.2026: было 769 из 768) */
+  .footer__social { grid-template-columns: repeat(auto-fill, minmax(100px, 120px)); }
   .footer__links li { white-space: nowrap; }
 }
 
@@ -1283,6 +1308,10 @@ html:not(.js) .shots__dots { display: none; }
   .cta__cleaner { margin-top: 12px; font-size: 36px; line-height: 40px; }
   /* © слева, товарный знак справа — в одну строку */
   .footer__base { grid-template-columns: auto auto; justify-content: space-between; gap: 24px; }
+  /* карточки подвала — три в ряд, плашки соцсетей — по две */
+  .footer__cols { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .footer__col:last-child { grid-column: auto; }
+  .footer__social { grid-template-columns: repeat(2, minmax(100px, 120px)); }
   .screens { padding: 96px 0; }
   .section-title { font-size: 48px; line-height: 48px; }
   html:not(.js) .shots { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }

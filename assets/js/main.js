@@ -212,6 +212,8 @@
     privacy: { en: 'https://albadun.github.io/metla-privacy/en.html', ru: 'https://albadun.github.io/metla-privacy/' },
     terms: { en: 'https://albadun.github.io/metla-privacy/terms/en.html', ru: 'https://albadun.github.io/metla-privacy/terms/' },
     telegram: { en: 'https://t.me/metla_cleaner_en', ru: 'https://t.me/metla_cleaner' },
+    // YouTube — канал своего языка (решение владельца 22.12.2026); прежний @METLA_Cleaner — вьетнамский
+    youtube: { en: 'https://www.youtube.com/@METLA_Cleaner_EN', ru: 'https://www.youtube.com/@METLA_Cleaner_RU' },
     social4: { en: 'https://www.instagram.com/metla_cleaner/', ru: 'https://vkvideo.ru/@metla_cleaner' },
     social5: { en: 'https://www.threads.com/@metla_cleaner', ru: 'https://metlacleaner.com/ru/' }
   };

@@ -334,7 +334,7 @@ html:lang(en) .play-badge img[lang="ru"] { display: none; }
   .lang button { transition: none; }
 }
 
-/* Шапка — появляется после первого экрана (docs/SITE_PLAN.md, раздел 3) */
+/* Шапка — появляется после первого экрана (навык, B15) */
 .bar {
   position: fixed;
   inset: 0 0 auto 0;
@@ -622,6 +622,7 @@ html:not(.js) .shots__dots { display: none; }
 /* те же карточки — тексты подвала: столбцы и абзац «Minh bạch» (слово владельца 18.12.2026 в 21:42:29 «помести тексты в рамки
    в подвале а то все они висят в воздухе, оформи это в нашем стиле») */
 .benefit,
+.video__frame,
 .footer__col,
 .footer__transp {
   position: relative;
@@ -634,6 +635,7 @@ html:not(.js) .shots__dots { display: none; }
 /* Хай-тек 1б: уголки-скобки у карточек — метки чертежа в 6 px от рамки; скругление карточки остаётся (B3); у Pro — шафран
    (B4); неподвижно, только CSS */
 .benefit::before,
+.video__frame::before,
 .footer__col::before,
 .footer__transp::before {
   --mark: rgba(0, 240, 200, 0.45);
@@ -657,8 +659,10 @@ html:not(.js) .shots__dots { display: none; }
    компьютере (на касании наведения нет); цвет — как у рамки: аква, у Pro шафран (B4); при «уменьшить движение» — без
    перехода, сразу */
 @media (hover: hover) and (pointer: fine) {
-  .benefit { transition: border-color 300ms var(--ease), box-shadow 300ms var(--ease); }
-  .benefit:hover {
+  .benefit,
+  .video__frame { transition: border-color 300ms var(--ease), box-shadow 300ms var(--ease); }
+  .benefit:hover,
+  .video__frame:hover {
     border-color: rgba(0, 240, 200, 0.5);
     box-shadow: 0 0 24px rgba(0, 240, 200, 0.16);
   }
@@ -671,6 +675,7 @@ html:not(.js) .shots__dots { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .benefit,
+  .video__frame,
   .play-badge { transition: none; }
 }
 
@@ -805,27 +810,95 @@ html:not(.js) .shots__dots { display: none; }
   text-wrap: pretty;
 }
 
-/* Ролик — свой файл с сайта, по нажатию (решение владельца 16.11.2026 в 19:15:06; макет 20.11.2026): рамка телефона, как у
-   снимков; до нажатия грузится только заставка (preload="none") */
+/* Ролик — свой файл с сайта, по нажатию (решение владельца 16.11.2026 в 19:15:06; новый ролик — 24.12.2026 в 12:06:54): та же
+   карточка, что у выгод; на телефоне ролик узкий, от 768 px — широкий. До нажатия грузится только обложка */
 .video { padding: 0 0 64px; }
 .video__inner {
   max-width: 1040px;
   margin: 0 auto;
   padding: 0 16px;
 }
-.video__phone {
+.video__frame {
+  display: grid;
   width: min(100%, 280px);
   margin: 0 auto;
+  padding: 8px;
 }
+.video__frame picture { display: contents; }
+/* обложка и ролик — друг на друге. Ролик ставит скрипт по нажатию (main.js); без скриптов он стоит сразу — <noscript>, широкий и
+   узкий, на виду один */
+.video__cover,
 .video__player {
   grid-area: 1 / 1;
   display: block;
   width: 100%;
   height: auto;
   aspect-ratio: 9 / 16;
-  border-radius: 32px;
-  background: var(--void);
+  border-radius: 16px;
 }
+.video__frame noscript .video__player { position: absolute; top: 8px; left: 8px; width: calc(100% - 16px); }
+.video__player--wide { display: none; }
+.video__frame.is-playing .video__cover { visibility: hidden; }
+
+/* кнопка — вся карточка, прозрачная; на виду — строка под обложкой: слов обложки ничто не закрывает. Без скриптов кнопки, значка и
+   слова «Смотреть» нет — у ролика стоят кнопки браузера */
+.video__start,
+.video__plate,
+.video__go { display: none; }
+.video__frame.is-ready .video__start {
+  grid-area: 1 / 1 / 3 / 2;
+  z-index: 1;
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  background: none;
+  cursor: pointer;
+}
+
+.video__bar {
+  grid-area: 2 / 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  padding: 8px 8px 0;
+}
+/* плашка со значком — переход аква → фиолет, рисунок VoidSpace, как у кнопок METLA (DESIGN_SYSTEM 7.1) */
+.video__frame.is-ready .video__plate {
+  flex: none;
+  width: 48px;
+  height: 40px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(90deg, var(--aqua), var(--violet));
+  color: var(--void);
+  transition: transform 300ms var(--ease), box-shadow 300ms var(--ease);
+}
+.video__plate svg { width: 24px; height: 24px; fill: currentColor; stroke: currentColor; stroke-width: 1.75; stroke-linejoin: round; }
+.video__start:hover + .video__bar .video__plate { transform: translateY(-2px); box-shadow: 0 0 20px rgba(0, 240, 200, 0.24); }
+.video__start:active + .video__bar .video__plate { transform: scale(0.98); transition-duration: 40ms; }
+
+.video__words { margin: 0; }
+.video__frame.is-ready .video__go { display: block; font-weight: 700; }
+/* строка об ИИ — слова Юриста: у сайта нет своей метки ИИ, как у площадок */
+.video__note {
+  display: block;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--steel);
+}
+.video__time {
+  margin-left: auto;
+  font-family: "Space Mono", ui-monospace, monospace;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 1px;
+  color: var(--steel);
+}
+.video__frame.is-on .video__time { display: none; }
 /* Кнопки ролика — внутри самого <video> (его тень): фокус на них виден кольцом вокруг ролика, как у остальных (B9;
    a11y.sh 20.11.2026 — без этого у кнопок ролика не было видимого кольца) */
 .video__player:focus-within {
@@ -1237,6 +1310,14 @@ html:lang(ru) .footer__transp { display: none; }
   .how__inner { padding: 0 32px; }
   .step { padding-bottom: 40px; }
 
+  /* ролик — широкий; карточка целиком помещается в окно под шапкой: 176 px — шапка, строка под роликом и поля */
+  .video__inner { padding: 0 32px; }
+  .video__frame { width: min(100%, max(480px, calc((100vh - 176px) * 16 / 9))); }
+  .video__cover,
+  .video__player { aspect-ratio: 16 / 9; }
+  .video__player--wide { display: block; }
+  .video__player--tall { display: none; }
+
   /* «Удалил. Передумал.» в одну строку: 60 px — 596 px шириной, 72 px — 715, 96 px — 954 (замер 02.11.2026) */
   .motto__inner { padding: 0 32px; }
   .motto__text { font-size: 60px; line-height: 68px; }
@@ -1385,7 +1466,8 @@ html:lang(ru) .footer__transp { display: none; }
   .faq__q,
   .faq__arrow,
   .footer__links a,
-  .footer__plate { transition: none; }
+  .footer__plate,
+  .video__frame.is-ready .video__plate { transition: none; }
   .js [data-reveal]:not(.is-in) { opacity: 1; transform: none; }
   .js .motto__word:not(.is-lit) { opacity: 1; }
 }

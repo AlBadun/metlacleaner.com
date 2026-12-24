@@ -45,7 +45,7 @@
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
   <link rel="preload" href="/assets/fonts/syne-800.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="/assets/fonts/syncopate-400.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="/assets/css/site.css?v=163">
+  <link rel="stylesheet" href="/assets/css/site.css?v=165">
 </head>
 <body>
   <a class="skip" href="#main" data-t="skip">Перейти к&nbsp;содержимому</a>
@@ -233,7 +233,7 @@
             <div class="step__body">
               <span class="step__num" aria-hidden="true">03</span>
               <h3 class="step__title" data-t="step3T">Верните</h3>
-              <p class="step__text" data-t="step3D">Файлы можно вернуть, пока они там. Место освобождается, когда файлы покидают Карантин.</p>
+              <p class="step__text" data-t="step3D">Файлы можно вернуть, пока они там. Место освобождается, только когда файлы удалены из&nbsp;Карантина насовсем.</p>
             </div>
           </li>
         </ol>
@@ -242,11 +242,25 @@
 
     <section class="video" aria-labelledby="video-title">
       <div class="video__inner" data-reveal="all">
-        <h2 class="section-title" id="video-title" data-t="videoTitle" data-brand><span class="word-metla">METLA</span> в&nbsp;деле</h2>
-        <div class="phone video__phone">
-          <video class="video__player" controls preload="none" playsinline poster="/assets/img/video-poster-ru.webp" width="1080" height="1920" aria-label="Ролик METLA Cleaner" data-t-label="videoLabel" data-video>
-            <source src="/assets/video/metla-ru.mp4" type="video/mp4">
-          </video>
+        <h2 class="section-title" id="video-title" data-t="videoTitle" data-brand>Правда о&nbsp;<span class="word-metla">METLA</span>&nbsp;Cleaner</h2>
+        <div class="video__frame">
+          <picture>
+            <source srcset="/assets/img/video-poster-wide-ru.webp" media="(min-width: 768px)" width="1280" height="720">
+            <img class="video__cover" src="/assets/img/video-poster-tall-ru.webp" width="720" height="1280" alt="" loading="lazy" decoding="async">
+          </picture>
+          <noscript>
+            <video class="video__player video__player--wide" src="/assets/video/metla-truth-wide-ru.mp4" poster="/assets/img/video-poster-wide-ru.webp" controls preload="none" playsinline aria-label="Ролик METLA Cleaner" data-t-label="videoLabel"></video>
+            <video class="video__player video__player--tall" src="/assets/video/metla-truth-tall-ru.mp4" poster="/assets/img/video-poster-tall-ru.webp" controls preload="none" playsinline aria-label="Ролик METLA Cleaner" data-t-label="videoLabel"></video>
+          </noscript>
+          <button class="video__start" type="button" aria-label="Смотреть" data-t-label="videoPlay"></button>
+          <div class="video__bar">
+            <span class="video__plate" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg></span>
+            <p class="video__words">
+              <span class="video__go" aria-hidden="true" data-t="videoPlay">Смотреть</span>
+              <span class="video__note" data-t="videoNote">Голос создан ИИ.</span>
+            </p>
+            <span class="video__time" data-t="videoTime">2:27</span>
+          </div>
         </div>
       </div>
     </section>
@@ -342,7 +356,7 @@
           <details class="faq__item">
             <summary class="faq__q"><span data-t="q8">Какие устройства и&nbsp;языки?</span><svg class="faq__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg></summary>
             <div class="faq__a">
-              <p data-t="a8">Работает на&nbsp;телефонах и&nbsp;планшетах с&nbsp;Android&nbsp;8 и&nbsp;новее, на&nbsp;12&nbsp;языках: русском, английском, испанском, португальском, индонезийском, турецком, вьетнамском, хинди, бенгальском, арабском, урду и&nbsp;корейском.</p>
+              <p data-t="a8">Работает на&nbsp;смартфонах и&nbsp;планшетах с&nbsp;Android&nbsp;8 и&nbsp;новее, на&nbsp;12&nbsp;языках: русском, английском, испанском, португальском, индонезийском, турецком, вьетнамском, хинди, бенгальском, арабском, урду и&nbsp;корейском.</p>
             </div>
           </details>
           <details class="faq__item">
@@ -423,7 +437,7 @@
   <div class="page-end" aria-hidden="true"></div>
 
   <script src="/assets/js/sphere.js"></script>
-  <script src="/assets/js/main.js?v=163"></script>
-  <script src="/assets/js/sections.js"></script>
+  <script src="/assets/js/main.js?v=165"></script>
+  <script src="/assets/js/sections.js?v=164"></script>
 </body>
 </html>

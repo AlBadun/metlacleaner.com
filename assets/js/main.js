@@ -52,10 +52,13 @@
       step2T: 'Delete',
       step2D: 'Open any category to see the files and delete only what you choose. Deleted files go to Quarantine first.',
       step3T: 'Restore',
-      step3D: 'Restore files while they’re there. Space is freed when files leave Quarantine.',
-      // ролик (макет 20.11.2026, ждёт «да» владельца)
-      videoTitle: 'METLA in action',
+      step3D: 'Restore files while they’re there. Space is freed only when files are deleted from Quarantine for good.',
+      // ролик «Правда о METLA Cleaner» (слово владельца 24.12.2026 в 12:06:54)
+      videoTitle: 'The truth about METLA' + NB + 'Cleaner',
       videoLabel: 'METLA Cleaner video',
+      videoPlay: 'Watch',
+      videoTime: '2:31',
+      videoNote: 'AI-generated voice.',
       mottoW1: 'Delete.',
       mottoW2: 'Rethink.',
       mottoW3: 'Restore.',
@@ -151,9 +154,12 @@
       step2T: 'Удалите',
       step2D: 'Откройте категорию' + NB + '— увидите файлы и' + NB + 'удалите только то, что выберете. Удалённые файлы сначала уходят в' + NB + 'Карантин.',
       step3T: 'Верните',
-      step3D: 'Файлы можно вернуть, пока они там. Место освобождается, когда файлы покидают Карантин.',
-      videoTitle: 'METLA в' + NB + 'деле',
+      step3D: 'Файлы можно вернуть, пока они там. Место освобождается, только когда файлы удалены из' + NB + 'Карантина насовсем.',
+      videoTitle: 'Правда о' + NB + 'METLA' + NB + 'Cleaner',
       videoLabel: 'Ролик METLA Cleaner',
+      videoPlay: 'Смотреть',
+      videoTime: '2:27',
+      videoNote: 'Голос создан ИИ.',
       mottoW1: 'Удалил.',
       mottoW2: 'Передумал.',
       mottoW3: 'Вернул.',
@@ -188,7 +194,7 @@
       q7: 'Pro работает на' + NB + 'других моих устройствах?',
       a7: 'Pro действует на' + NB + 'всех устройствах с' + NB + 'тем же аккаунтом Google Play; у' + NB + 'участника семьи' + NB + '— через вход в' + NB + 'аккаунт METLA.',
       q8: 'Какие устройства и' + NB + 'языки?',
-      a8: 'Работает на' + NB + 'телефонах и' + NB + 'планшетах с' + NB + 'Android' + NB + '8 и' + NB + 'новее, на' + NB + '12' + NB + 'языках: русском, английском, испанском, португальском, индонезийском, турецком, вьетнамском, хинди, бенгальском, арабском, урду и' + NB + 'корейском.',
+      a8: 'Работает на' + NB + 'смартфонах и' + NB + 'планшетах с' + NB + 'Android' + NB + '8 и' + NB + 'новее, на' + NB + '12' + NB + 'языках: русском, английском, испанском, португальском, индонезийском, турецком, вьетнамском, хинди, бенгальском, арабском, урду и' + NB + 'корейском.',
       q9: 'Как связаться с' + NB + 'поддержкой?',
       a9: 'Вопросы и' + NB + 'идеи' + NB + '— пишите нам из' + NB + 'приложения: Профиль → Поддержка.',
       ctaAsk: 'Готовы бережно освободить место на' + NB + 'устройстве?',
@@ -235,6 +241,9 @@
     }
   }
 
+  // Рамка ролика: обложка, сам ролик и кнопка поверх них
+  var frame = document.querySelector('.video__frame');
+
   function applyLang(lang) {
     var t = TEXT[lang];
     root.lang = lang;
@@ -259,17 +268,16 @@
       shots[s].src = '/assets/img/screen-' + shots[s].getAttribute('data-shot') + '-' + lang + '.webp';
       if (shots[s].hasAttribute('data-alt')) shots[s].alt = t[shots[s].getAttribute('data-alt')];
     }
-    // Ролик — свой файл по языку страницы; грузится только по нажатию (preload="none"), заставка — кадр со знаком METLA.
-    // При смене языка — новый элемент вместо load(): после load() Chrome грузит ролик и при preload="none" (замер 20.11.2026)
-    var videos = document.querySelectorAll('video[data-video]');
-    for (var v = 0; v < videos.length; v++) {
-      var file = '/assets/video/metla-' + lang + '.mp4';
-      if (videos[v].querySelector('source').getAttribute('src') !== file) {
-        var fresh = videos[v].cloneNode(true);
-        fresh.querySelector('source').setAttribute('src', file);
-        fresh.setAttribute('poster', '/assets/img/video-poster-' + lang + '.webp');
-        videos[v].parentNode.replaceChild(fresh, videos[v]);
-      }
+    // Обложка ролика — своего языка; сменился язык, а ролик уже идёт, — снять его: на месте снова обложка и кнопка
+    var covers = frame.querySelectorAll('source, img');
+    for (var v = 0; v < covers.length; v++) {
+      var attr = covers[v].hasAttribute('srcset') ? 'srcset' : 'src';
+      var own = covers[v].getAttribute(attr).replace(/-(en|ru)\./, '-' + lang + '.');
+      if (own === covers[v].getAttribute(attr)) continue;
+      covers[v].setAttribute(attr, own);
+      var old = frame.querySelector('video');
+      if (old) frame.removeChild(old);
+      frame.className = 'video__frame is-ready';
     }
     var buttons = document.querySelectorAll('.lang button');
     for (var j = 0; j < buttons.length; j++) {
@@ -291,6 +299,28 @@
   }
   var langGroups = document.querySelectorAll('.lang');
   for (var lg = 0; lg < langGroups.length; lg++) langGroups[lg].addEventListener('click', onLangClick);
+
+  // Ролик — по нажатию на карточку: до него грузится одна обложка. Файл — по языку страницы и ширине окна: от 768 px — широкий, как
+  // обложка (<picture>). Своя обложка у ролика нужна: без неё Chrome, пока не пришёл первый кадр, рисует серый прямоугольник.
+  // Без скриптов ролик стоит в разметке (<noscript>)
+  var wide = window.matchMedia('(min-width: 768px)');
+  frame.classList.add('is-ready');
+  frame.querySelector('.video__start').addEventListener('click', function (e) {
+    var player = document.createElement('video');
+    var name = (wide.matches ? 'wide' : 'tall') + '-' + lang;
+    player.className = 'video__player';
+    player.controls = true;
+    player.setAttribute('playsinline', '');
+    player.setAttribute('aria-label', TEXT[lang].videoLabel);
+    player.poster = '/assets/img/video-poster-' + name + '.webp';
+    player.src = '/assets/video/metla-truth-' + name + '.mp4';
+    player.addEventListener('playing', function () { frame.classList.add('is-playing'); });
+    frame.insertBefore(player, this);
+    frame.className = 'video__frame is-on';
+    var started = player.play();
+    if (started) started.catch(function () {}); // не пошёл — остаются кнопки браузера
+    if (!e.detail) player.focus(); // нажато с клавиатуры: кнопка исчезла, фокус — на ролик
+  });
 
   // Сфера: живая — если есть WebGL и не просили «уменьшить движение», иначе неподвижная картинка той же сферы.
   var orb = document.querySelector('.orb');

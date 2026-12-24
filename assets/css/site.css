@@ -818,6 +818,10 @@ html:not(.js) .shots__dots { display: none; }
   margin: 0 auto;
   padding: 0 16px;
 }
+/* уже 360 px «о METLA Cleaner» шире экрана — ступенью меньше, как имя на первом экране */
+@media (max-width: 359px) {
+  .video .section-title { font-size: 24px; line-height: 32px; }
+}
 .video__frame {
   display: grid;
   width: min(100%, 280px);
